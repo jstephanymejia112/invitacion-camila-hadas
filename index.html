@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2c6118">
+  <meta name="description" content="Una invitación mágica para celebrar los 2 añitos de Camila.">
+  <title>Invitación Camila | Un mundo de hadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="fairyDust" aria-hidden="true"></canvas>
+  <div class="forest-glow" aria-hidden="true"></div>
+  <div class="fireflies" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <main class="scene">
+    <section class="welcome-screen" id="welcomeScreen" aria-label="Bienvenida">
+      <img class="fairy-image fairy-welcome-main" src="img/tin1.png" alt="Campanita volando en el bosque encantado" />
+      
+      <img class="camila-cutout camila-welcome-photo" src="img/camila-bienvenida.webp" alt="Camila sonriendo con un globo" />
+      <div class="welcome-copy">
+        <p class="eyebrow">Una aventura encantada te espera</p>
+        <div class="welcome-sparkle">✧</div>
+        <h1>Entra a un mundo<br><em>de magia y fantasía</em></h1>
+        <p class="welcome-sub">Hay una celebración muy especial esperándote...</p>
+        <button class="open-button" id="openInvitation" type="button">
+          <span>Descubrir invitación</span><span class="button-star">✦</span>
+        </button>
+        <p class="tap-hint">Toca para dejar entrar la magia</p>
+      </div>
+      <img class="silhouette-image silhouette-left" src="img/s2.png" alt="" aria-hidden="true" />
+      <img class="silhouette-image silhouette-right" src="img/s1.png" alt="" aria-hidden="true" />
+    </section>
+
+    <section class="invitation-screen" id="invitationScreen" aria-label="Invitación de cumpleaños" hidden>
+      <img class="silhouette-image silhouette-left" src="img/tin2.png" alt="Hada volando entre destellos" />
+      <img class="fairy-image fairy-card-top" src="img/tin3.png" alt="Campanita decorando la invitación" />
+      <img class="silhouette-image invitation-silhouette-left" src="img/s2.png" alt="" aria-hidden="true" />
+      <img class="silhouette-image invitation-silhouette-right" src="img/s1.png" alt="" aria-hidden="true" />
+      <article class="invite-card">
+        <div class="card-top-mark">✧ &nbsp; ✦ &nbsp; ✧</div>
+        <p class="card-kicker">Con un poquito de polvo de hadas...</p>
+        <h2>¡Estás invitado!</h2>
+        <p class="intro-line">A celebrar un día lleno de magia, alegría y mucha ilusión</p>
+        <div class="name-lockup">
+          <span class="name">Camila</span>
+          <span class="turns">cumple</span>
+          <span class="age">2</span>
+          <span class="years">añitos</span>
+        </div>
+        <div class="divider"><span>✧</span></div>
+
+        <!-- Datos del evento y foto de Camila compactos lado a lado -->
+        <div class="invite-body">
+          <div class="details">
+            <div class="detail-row">
+              <span class="detail-icon">✿</span>
+              <div><span class="detail-label">¿Cuándo?</span><strong>Domingo 10 de enero de 2027</strong></div>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon">☼</span>
+              <div><span class="detail-label">¿A qué hora?</span><strong>De 2:00 p. m. a 3:00 p. m.</strong></div>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon">⌖</span>
+              <div><span class="detail-label">¿Dónde?</span><strong class="location">Casa de Camila</strong><span class="address-note">(Dirección por definir)</span></div>
+            </div>
+          </div>
+
+          <img class="camila-cutout camila-card-photo" src="img/camila-invitacion.webp" alt="Camila de pie con su vestido azul" />
+        </div>
+
+        <p class="closing">¡Te esperamos para vivir juntos<br>un momento encantado!</p>
+        <div class="card-bottom-mark">✦ &nbsp; Con cariño, Te invita Camilita &nbsp; ✦</div>
+      </article>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Activar música mágica">
+        <span class="sound-icon">♫</span><span class="sound-label">Activar música</span>
+      </button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

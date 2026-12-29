@@ -1,0 +1,933 @@
+
+/* ==========================================================================
+   1. CONFIGURACIÓN GLOBAL Y VARIABLES DE COLOR
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --lime: #b8e38b;
+  --spring: #94cf5d;
+  --leaf: #64a633;
+  --forest: #2c6118;
+  --dress: #66ae3b;
+  --dress-dark: #347521;
+  --olive: #5c7823;
+  --ink: #3b4236;
+  --gold: #f5d66b;
+  --gold-mid: #d4a12a;
+  --dust: #e8f5a4;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+}
+
+/* Fondo principal tipo bosque mágico */
+body {
+  background:
+    linear-gradient(
+      rgba(25, 65, 15, 0.12),
+      rgba(25, 65, 15, 0.25)
+    ),
+    url("img/bosque encantado.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Viñetas suaves en las esquinas inferiores */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(22px);
+  opacity: 0.48;
+}
+
+body::before {
+  width: 48vw;
+  height: 40vh;
+  left: -12vw;
+  bottom: -12vh;
+  background: radial-gradient(ellipse, #234e16, transparent 68%);
+}
+
+body::after {
+  width: 48vw;
+  height: 40vh;
+  right: -12vw;
+  bottom: -12vh;
+  background: radial-gradient(ellipse, #183e13, transparent 68%);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* ==========================================================================
+   2. EFECTOS DE AMBIENTE
+   ========================================================================== */
+.forest-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 220, 0.19), transparent 48%),
+    linear-gradient(0deg, rgba(15, 48, 10, 0.25), transparent 38%);
+}
+
+/* Polvo mágico: se conserva */
+#fairyDust {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Luciérnagas: se conservan */
+.fireflies {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fireflies i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5ffb5;
+  box-shadow: 0 0 9px 3px rgba(232, 245, 164, 0.75);
+  animation: blink 3.5s ease-in-out infinite;
+}
+
+.fireflies i:nth-child(1)  { left: 8%;  top: 22%; }
+.fireflies i:nth-child(2)  { left: 19%; top: 67%; animation-delay: -1s; }
+.fireflies i:nth-child(3)  { left: 83%; top: 18%; animation-delay: -2s; }
+.fireflies i:nth-child(4)  { left: 91%; top: 56%; animation-delay: -0.5s; }
+.fireflies i:nth-child(5)  { left: 70%; top: 82%; animation-delay: -1.8s; }
+.fireflies i:nth-child(6)  { left: 31%; top: 12%; animation-delay: -2.4s; }
+.fireflies i:nth-child(7)  { left: 54%; top: 76%; animation-delay: -0.7s; }
+.fireflies i:nth-child(8)  { left: 4%;  top: 49%; animation-delay: -1.5s; }
+.fireflies i:nth-child(9)  { left: 95%; top: 33%; animation-delay: -2.7s; }
+.fireflies i:nth-child(10) { left: 42%; top: 91%; animation-delay: -1.2s; }
+
+
+/* ==========================================================================
+   3. CONTENEDORES PRINCIPALES
+   ========================================================================== */
+.scene {
+  position: relative;
+  z-index: 3;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.welcome-screen,
+.invitation-screen {
+  position: relative;
+  width: min(100%, 1100px);
+  min-height: min(720px, calc(100svh - 56px));
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+
+/* ==========================================================================
+   4. PANTALLA DE BIENVENIDA
+   ========================================================================== */
+.welcome-copy {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  width: min(600px, 88%);
+  padding: 48px 26px 38px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 48% 48% 24px 24px / 24% 24% 24px 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 238, 0.16), rgba(255, 255, 255, 0.06));
+  box-shadow:
+    0 18px 70px rgba(22, 58, 12, 0.16),
+    inset 0 0 50px rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(5px);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #f7f9d7;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.welcome-sparkle {
+  font-size: 2.4rem;
+  color: #fff5a8;
+  text-shadow: 0 0 20px #fff4a3;
+  animation: twinkle 2.8s infinite;
+}
+
+.welcome-copy h1 {
+  margin: 8px 0 14px;
+  font: 600 clamp(2rem, 5vw, 4rem)/1.1 "Playfair Display", serif;
+  color: #fff;
+  text-shadow: 0 3px 18px rgba(31, 76, 19, 0.35);
+}
+
+.welcome-copy h1 em {
+  font-family: "Great Vibes", cursive;
+  font-size: 1.2em;
+  font-weight: 400;
+  color: #f4f8ce;
+}
+
+.welcome-sub {
+  max-width: 380px;
+  margin: 0 auto 24px;
+  color: #f5f8e9;
+  font-size: clamp(0.9rem, 2vw, 1.02rem);
+}
+
+.open-button {
+  padding: 14px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f8e99b, #d5e99b);
+  color: #405d20;
+  font: 700 0.94rem "DM Sans", sans-serif;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 8px 28px rgba(23, 57, 12, 0.25),
+    inset 0 1px 0 #fff;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.open-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 32px rgba(23, 57, 12, 0.32);
+}
+
+.button-star {
+  margin-left: 10px;
+  color: #8c6514;
+}
+
+.tap-hint {
+  margin: 13px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.silhouette-image {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: clamp(65px, 9vw, 115px);
+  height: auto;
+  object-fit: contain;
+  opacity: 0.88;
+  filter: drop-shadow(0 0 12px rgba(255,255,220,.85));
+  pointer-events: none;
+  animation: silhouetteFloat 7s ease-in-out infinite;
+}
+
+.silhouette-left {
+  top: 7%;
+  left: 7%;
+}
+
+.silhouette-right {
+  right: 7%;
+  bottom: 8%;
+  animation-delay: -3s;
+}
+
+
+/* ==========================================================================
+   5. PANTALLA DE INVITACIÓN
+   ========================================================================== */
+.invitation-screen {
+  animation: reveal 0.9s ease both;
+}
+
+.invite-card {
+  position: relative;
+  z-index: 2;
+  width: min(670px, 92%);
+  padding: 28px clamp(20px, 4vw, 42px) 22px;
+  text-align: center;
+
+  /* Cristal mágico translúcido */
+  background: linear-gradient(
+    145deg,
+    rgba(245, 255, 232, 0.22) 0%,
+    rgba(226, 247, 207, 0.14) 48%,
+    rgba(15, 52, 17, 0.34) 100%
+  );
+
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+
+  border: 1px solid rgba(255, 255, 230, 0.58);
+  outline: 1px solid rgba(245, 214, 107, 0.72);
+  outline-offset: -10px;
+
+  box-shadow:
+    0 25px 75px rgba(8, 30, 5, 0.42),
+    0 0 35px rgba(184, 227, 139, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 45px rgba(230, 255, 210, 0.08);
+}
+
+.card-top-mark,
+.card-bottom-mark {
+  color: #fff0a8;
+  text-shadow: 0 1px 9px rgba(30, 55, 12, 0.85), 0 0 14px rgba(245, 214, 107, 0.42);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+}
+
+.card-bottom-mark {
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+}
+
+.card-kicker {
+  margin: 8px 0 3px;
+  color: #f2f8d9;
+  text-shadow: 0 2px 9px rgba(12, 37, 8, 0.9);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.invite-card h2 {
+  margin: 0;
+  color: #fff9d8;
+  text-shadow: 0 2px 12px rgba(12, 39, 8, 0.95), 0 0 18px rgba(245, 214, 107, 0.22);
+  font: 600 clamp(1.7rem, 3.4vw, 2.3rem) "Playfair Display", serif;
+}
+
+.intro-line {
+  max-width: 390px;
+  margin: 6px auto 10px;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(8, 32, 7, 0.95);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.name-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #fff6c9;
+  text-shadow: 0 2px 10px rgba(8, 35, 7, 0.9);
+}
+
+.name {
+  font: 400 clamp(3rem, 7vw, 4.5rem)/0.92 "Great Vibes", cursive;
+  color: #e7f6b4;
+  text-shadow: 0 3px 13px rgba(8, 35, 7, 0.95), 0 0 18px rgba(245, 214, 107, 0.28);
+}
+
+.turns,
+.years {
+  font: italic 0.96rem "Playfair Display", serif;
+}
+
+.age {
+  font: 700 clamp(3.4rem, 7vw, 4.5rem)/0.9 "Playfair Display", serif;
+  color: #ffe58a;
+  text-shadow: 0 2px 10px rgba(8, 35, 7, 0.95), 0 0 14px rgba(245, 214, 107, 0.5);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 270px;
+  margin: 12px auto 14px;
+  color: #d4a12a;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 231, 151, 0.95));
+}
+
+.divider::after {
+  background: linear-gradient(90deg, rgba(255, 231, 151, 0.95), transparent);
+}
+
+/* Datos y fotografía */
+.invite-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  gap: 9px;
+}
+
+.detail-icon {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(238, 255, 220, 0.2);
+  border: 1px solid rgba(255, 255, 235, 0.4);
+  color: #fff0a8;
+  box-shadow: 0 2px 10px rgba(5, 28, 5, 0.25);
+  font-size: 1rem;
+}
+
+.detail-label {
+  display: block;
+  margin-bottom: 1px;
+  color: #e8f5c8;
+  text-shadow: 0 1px 7px rgba(5, 28, 5, 0.95);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.detail-row strong {
+  display: block;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(5, 27, 5, 0.98), 0 0 3px rgba(5, 27, 5, 0.7);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.location {
+  text-decoration: underline;
+  text-decoration-color: #f5d66b;
+  text-underline-offset: 3px;
+  color: #fff4bd;
+}
+
+.address-note {
+  display: block;
+  margin-top: 1px;
+  color: #f0f5df;
+  text-shadow: 0 1px 7px rgba(5, 27, 5, 0.95);
+  font-size: 0.7rem;
+}
+
+.closing {
+  margin: 14px 0 10px;
+  color: #fff5cb;
+  text-shadow: 0 2px 9px rgba(5, 28, 5, 0.95);
+  font: italic 0.96rem "Playfair Display", serif;
+  line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   6. FOTOGRAFÍAS DE CAMILA
+   ========================================================================== */
+.camila-cutout {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 13px rgba(24, 58, 12, 0.22));
+  pointer-events: none;
+}
+
+.camila-welcome-photo {
+  position: absolute;
+  z-index: 7;
+  width: clamp(185px, 23vw, 265px);
+  left: 1.5%;
+  bottom: 1%;
+  animation: photoFloat 6s ease-in-out infinite;
+}
+
+/* FOTO DE CAMILA DENTRO DE LA INVITACIÓN: MÁS GRANDE */
+.camila-card-photo {
+  width: clamp(180px, 25vw, 250px);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: rotate(3deg);
+  animation: photoFloat 6s ease-in-out infinite;
+}
+
+
+/* ==========================================================================
+   7. ILUSTRACIONES PNG DE HADAS Y SILUETAS
+   ========================================================================== */
+.fairy-image {
+  position: absolute;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(20, 55, 12, .28));
+  animation: fairyFlight 7s ease-in-out infinite;
+}
+
+/* Campanitas en bienvenida */
+.fairy-welcome-main {
+  z-index: 6;
+  width: clamp(145px, 20vw, 235px);
+  right: 3%;
+  top: 4%;
+  animation-delay: -1.5s;
+}
+
+.fairy-welcome-secondary {
+  z-index: 3;
+  width: clamp(105px, 14vw, 160px);
+  right: 7%;
+  bottom: 3%;
+  animation-delay: -4s;
+}
+
+/* Tercera Campanita junto a la tarjeta */
+.fairy-card-top {
+  z-index: 3;
+  width: clamp(100px, 14vw, 155px);
+  right: -4%;
+  top: -3%;
+  animation-delay: -2.5s;
+}
+
+.invitation-silhouette-left {
+  z-index: 1;
+  width: clamp(65px, 9vw, 105px);
+  left: -3%;
+  bottom: 7%;
+}
+
+.invitation-silhouette-right {
+  z-index: 1;
+  width: clamp(65px, 9vw, 105px);
+  right: -3%;
+  bottom: 8%;
+  animation-delay: -3s;
+}
+
+
+/* ==========================================================================
+   8. CONTROL DE SONIDO
+   ========================================================================== */
+.sound-toggle {
+  position: absolute;
+  z-index: 5;
+  right: 10px;
+  bottom: 5px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font: 600 0.78rem "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.sound-icon {
+  margin-right: 7px;
+  color: #fff3a8;
+}
+
+
+/* ==========================================================================
+   9. ANIMACIONES
+   ========================================================================== */
+@keyframes blink {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.65);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes photoFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes fairyFlight {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -18px;
+  }
+}
+
+@keyframes silhouetteFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(18px);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+
+/* ==========================================================================
+   10. DISEÑO RESPONSIVO: TABLETS Y CELULARES
+   ========================================================================== */
+@media (max-width: 700px) {
+
+  .scene {
+    padding: 14px 10px;
+  }
+
+  .welcome-screen,
+  .invitation-screen {
+    min-height: calc(100svh - 28px);
+  }
+
+  .welcome-copy {
+    width: 88%;
+    padding: 42px 18px 105px;
+    border-radius: 42% 42% 22px 22px / 17% 17% 22px 22px;
+  }
+
+  .eyebrow {
+    font-size: 0.59rem;
+    letter-spacing: 0.14em;
+  }
+
+  .welcome-copy h1 {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .welcome-sub {
+    font-size: 0.84rem;
+  }
+
+  .silhouette-left {
+    left: 2%;
+    top: 4%;
+    width: 58px;
+  }
+
+  .silhouette-right {
+    right: 2%;
+    bottom: 4%;
+    width: 62px;
+  }
+
+  /* Foto de bienvenida */
+  .camila-welcome-photo {
+    z-index: 8;
+    width: clamp(125px, 37vw, 178px);
+    left: -7px;
+    bottom: -2px;
+  }
+
+  /* Foto de la invitación más grande en celular */
+  .camila-card-photo {
+    width: clamp(145px, 40vw, 185px);
+    max-width: 100%;
+    height: auto;
+  }
+
+  .fairy-welcome-main {
+    width: clamp(112px, 31vw, 155px);
+    right: -3px;
+    top: 2%;
+  }
+
+  .fairy-welcome-secondary {
+    width: clamp(82px, 23vw, 112px);
+    right: 1%;
+    bottom: 2%;
+  }
+
+  .fairy-card-top {
+    width: clamp(75px, 21vw, 105px);
+    right: -13px;
+    top: -20px;
+  }
+
+  .invitation-silhouette-left {
+    width: 54px;
+    left: -8px;
+    bottom: 5%;
+  }
+
+  .invitation-silhouette-right {
+    width: 54px;
+    right: -8px;
+    bottom: 5%;
+  }
+
+  .invite-card {
+    width: 95%;
+    padding: 22px 16px 18px;
+    outline-offset: -8px;
+    border-width: 1px;
+  }
+
+  .invite-body {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .card-kicker {
+    font-size: 0.62rem;
+  }
+
+  .intro-line {
+    font-size: 0.78rem;
+    margin: 6px auto 10px;
+  }
+
+  .name-lockup {
+    gap: 6px;
+  }
+
+  .name {
+    font-size: 3.3rem;
+  }
+
+  .turns,
+  .years {
+    font-size: 0.88rem;
+  }
+
+  .age {
+    font-size: 3.6rem;
+  }
+
+  .divider {
+    margin: 10px auto;
+  }
+
+  .details {
+    gap: 8px;
+  }
+
+  .detail-row strong {
+    font-size: 0.79rem;
+  }
+
+  .closing {
+    font-size: 0.9rem;
+    margin: 12px 0 10px;
+  }
+
+  .card-bottom-mark {
+    font-size: 0.57rem;
+  }
+
+  .sound-toggle {
+    right: 8px;
+    bottom: 4px;
+    padding: 8px 12px;
+  }
+}
+
+
+/* ==========================================================================
+   11. CELULARES PEQUEÑOS
+   ========================================================================== */
+@media (max-width: 460px) {
+
+  .invite-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+  }
+
+  .details {
+    width: 100%;
+  }
+
+  /* Foto un poco más grande y centrada */
+  .camila-card-photo {
+    width: clamp(150px, 46vw, 185px);
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+
+/* ==========================================================================
+   12. CELULARES MUY PEQUEÑOS
+   ========================================================================== */
+@media (max-width: 380px) {
+
+  .welcome-copy {
+    width: 92%;
+  }
+
+  .camila-welcome-photo {
+    width: clamp(112px, 36vw, 145px);
+    left: -10px;
+    bottom: -2px;
+  }
+
+  .welcome-copy {
+    padding-bottom: 100px;
+  }
+
+  .fairy-welcome-main {
+    width: 105px;
+    right: -2px;
+    top: 1%;
+  }
+
+  .fairy-welcome-secondary {
+    width: 78px;
+    right: 0;
+    bottom: 1%;
+  }
+
+  .silhouette-image {
+    opacity: .72;
+  }
+
+  .invite-card {
+    padding: 20px 12px 16px;
+  }
+
+  .detail-row strong {
+    font-size: 0.74rem;
+  }
+
+  .name {
+    font-size: 3rem;
+  }
+
+  .age {
+    font-size: 3.3rem;
+  }
+}
+
+
+/* ==========================================================================
+   13. ACCESIBILIDAD: REDUCIR MOVIMIENTO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   14. HADAS Y SILUETAS AL FRENTE EN CELULARES
+   ========================================================================== */
+@media (max-width: 700px) {
+
+  /* TIN2: delante del panel de bienvenida */
+  .fairy-welcome-secondary {
+    z-index: 7;
+  }
+
+  /* S1 Y S2: delante del panel de bienvenida */
+  .silhouette-left,
+  .silhouette-right {
+    z-index: 7;
+  }
+
+  /* S1 Y S2: delante de la tarjeta de invitación */
+  .invitation-silhouette-left,
+  .invitation-silhouette-right {
+    z-index: 7;
+  }
+
+}
