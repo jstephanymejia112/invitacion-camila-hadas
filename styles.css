@@ -256,10 +256,6 @@ body::after {
   top: 7%;
   left: 7%;
 }
-/* TIN2: tamaño independiente */
-.invitation-screen > .silhouette-left {
-  width: clamp(100px, 13vw, 155px);
-}
 
 .silhouette-right {
   right: 7%;
@@ -817,9 +813,6 @@ body::after {
     bottom: 4px;
     padding: 8px 12px;
   }
-}
-.invitation-screen > .silhouette-left {
-  width: clamp(85px, 27vw, 125px);
 }
 
 /* ==========================================================================
