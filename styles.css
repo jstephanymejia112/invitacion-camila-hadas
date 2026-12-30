@@ -937,3 +937,16 @@ body::after {
   }
 
 }
+/* TIN2 - AUMENTAR TAMAÑO SOLO EN LA INVITACIÓN */
+.invitation-screen img.silhouette-image.silhouette-left {
+  width: 180px !important;
+  max-width: none;
+  height: auto;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 700px) {
+  .invitation-screen img.silhouette-image.silhouette-left {
+    width: 145px !important;
+  }
+}
